@@ -4,37 +4,29 @@ title: 首頁
 ---
 
 <div class="home">
-    <h2>最新文章</h2>
-    
-    <div class="posts-list">
+    <section class="page-intro">
+        <p class="eyebrow">// LATEST POSTS</p>
+        <h1 class="page-title">最新文章</h1>
+        <p class="page-lead">{{ site.description }}</p>
+    </section>
+
+    <ol class="post-list">
         {% for post in site.posts limit:10 %}
-        <article class="post-item">
-            <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-            <div class="post-meta">
-                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y年%m月%d日" }}</time>
-                {% if post.categories %}
-                <span class="post-categories">
-                    {% for category in post.categories %}
-                    <a href="{{ '/taxonomy/' | relative_url }}#{{ category | slugify }}"># {{ category }}</a>{% unless forloop.last %}, {% endunless %}
-                    {% endfor %}
-                </span>
-                {% endif %}
+        <li class="post-row">
+            <div class="post-row-meta">
+                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+                {% for category in post.categories %}
+                <a class="chip" href="{{ '/taxonomy/' | relative_url }}#{{ category | slugify }}">#{{ category }}</a>
+                {% endfor %}
             </div>
-            <!-- {% if post.excerpt %}
-            <div class="post-excerpt">
-                {{ post.excerpt }}
-            </div>
-            {% endif %} -->
-        </article>
+            <h2 class="post-row-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+        </li>
         {% endfor %}
-    </div>
-    
+    </ol>
+
     {% if site.posts.size > 10 %}
-    <div style="text-align: center; margin-bottom: 3rem;">
-        <a href="{{ '/archive/' | relative_url }}" class="view-all-posts-btn">
-            <span>查看所有文章</span>
-            <span class="arrow">→</span>
-        </a>
+    <div class="list-footer">
+        <a href="{{ '/archive/' | relative_url }}" class="text-link">查看全部 {{ site.posts.size }} 篇文章 →</a>
     </div>
     {% endif %}
 </div>

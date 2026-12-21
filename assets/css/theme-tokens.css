@@ -1,0 +1,65 @@
+/* 與主站共用的 Design Tokens，來源：chenpoyu.github.io/src/css/theme-tokens.css。主站改動時請同步這份檔案。 */
+:root,
+[data-theme="dark"] {
+  --bg-canvas: #0C0E0D;
+  --bg-surface: #131715;
+  --bg-surface-elevated: #1A201D;
+  --bg-glass: rgba(19, 23, 21, 0.85);
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-accent: rgba(16, 185, 129, 0.35);
+  --border-gold: rgba(212, 175, 55, 0.35);
+  --grid-line: rgba(16, 185, 129, 0.06);
+
+  --text-primary: #F4F5F4;
+  --text-secondary: #A3ABA6;
+  --text-tertiary: #8A938E;
+
+  --brand-emerald: #10B981;
+  --brand-emerald-soft: rgba(16, 185, 129, 0.14);
+  --brand-gold: #D4AF37;
+  --brand-gold-soft: rgba(212, 175, 55, 0.14);
+  --on-brand: #0C0E0D;
+
+  --gradient-prosperity: linear-gradient(135deg, #10B981 0%, #D4AF37 100%);
+  --glow-hero: radial-gradient(circle at 75% 40%, rgba(16, 185, 129, 0.16) 0%, rgba(212, 175, 55, 0.08) 45%, transparent 70%);
+
+  --radius: 8px;
+  --radius-pill: 9999px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-12: 96px;
+
+  --font-body: 'Plus Jakarta Sans', 'Noto Sans TC', 'PingFang TC', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Noto Sans TC', 'PingFang TC', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-theme="light"] {
+  --bg-canvas: #F8F7F4;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #F1EFEA;
+  --bg-glass: rgba(248, 247, 244, 0.88);
+
+  --border-subtle: rgba(20, 28, 24, 0.10);
+  --border-accent: rgba(4, 120, 87, 0.30);
+  --border-gold: rgba(180, 138, 62, 0.35);
+  --grid-line: rgba(4, 120, 87, 0.05);
+
+  --text-primary: #141C18;
+  --text-secondary: #4A5550;
+  --text-tertiary: #5C6862;
+
+  --brand-emerald: #047857;
+  --brand-emerald-soft: rgba(4, 120, 87, 0.10);
+  --brand-gold: #7F5F22; /* 原 #B48A3E，加深以達文字對比 4.5:1 */
+  --brand-gold-soft: rgba(180, 138, 62, 0.12);
+  --on-brand: #FFFFFF;
+
+  --gradient-prosperity: linear-gradient(135deg, #047857 0%, #8C6B2A 100%); /* 終點加深以確保白字對比 ≥ 4.5:1 */
+  --glow-hero: radial-gradient(circle at 75% 40%, rgba(180, 138, 62, 0.15) 0%, rgba(4, 120, 87, 0.08) 45%, transparent 70%);
+}

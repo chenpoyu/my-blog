@@ -1,0 +1,35 @@
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© {{ 'now' | date: "%Y" }} {{ site.title }}</p>
+        <p class="footer-sub">技術領導・系統架構・持續精進</p>
+    </div>
+</footer>
+
+<script>
+    (function () {
+        var root = document.documentElement;
+        var meta = document.getElementById('theme-color-meta');
+        var colors = { dark: '#0C0E0D', light: '#F8F7F4' };
+
+        function apply(t) {
+            root.setAttribute('data-theme', t);
+            if (meta) meta.setAttribute('content', colors[t]);
+        }
+
+        apply(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+
+        var btn = document.getElementById('theme-toggle');
+        if (btn) {
+            btn.addEventListener('click', function () {
+                var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                apply(next);
+                try { localStorage.setItem('poyu-theme', next); } catch (e) {}
+            });
+        }
+
+        // 另一個分頁（含主站）切換主題時同步
+        window.addEventListener('storage', function (e) {
+            if (e.key === 'poyu-theme' && (e.newValue === 'light' || e.newValue === 'dark')) apply(e.newValue);
+        });
+    })();
+</script>

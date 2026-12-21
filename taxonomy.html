@@ -4,37 +4,40 @@ title: 分類與標籤
 ---
 
 <div class="taxonomy-page">
-    <h2 class="page-title">分類與標籤</h2>
-    
-    <!-- 搜尋框 -->
-    <div class="search-box">
-        <input type="text" id="taxonomySearch" placeholder="搜尋分類、標籤或文章..." />
-        <span class="search-icon">🔍</span>
-    </div>
-    
+    <section class="page-intro">
+        <p class="eyebrow">// INDEX</p>
+        <h1 class="page-title">分類與標籤</h1>
+    </section>
+
     <!-- 統計資訊 -->
-    <div class="taxonomy-stats">
-        <div class="stat-box">
+    <div class="stats-bar">
+        <div class="stat">
             <span class="stat-number">{{ site.categories.size }}</span>
             <span class="stat-label">分類</span>
         </div>
-        <div class="stat-box">
-            <span class="stat-number">{{ site.tags.size }}</span>
+        <div class="stat">
+            <span class="stat-number stat-gold">{{ site.tags.size }}</span>
             <span class="stat-label">標籤</span>
         </div>
-        <div class="stat-box">
+        <div class="stat">
             <span class="stat-number">{{ site.posts.size }}</span>
             <span class="stat-label">文章</span>
         </div>
     </div>
-    
-    <!-- 切換按鈕 -->
-    <div class="view-switcher">
-        <button class="switch-btn active" data-view="categories">📁 分類</button>
-        <button class="switch-btn" data-view="tags">🏷️ 標籤</button>
-        <button class="switch-btn" data-view="all">📚 全部</button>
+
+    <!-- 搜尋框 -->
+    <div class="search-box">
+        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input type="search" id="taxonomySearch" placeholder="搜尋分類、標籤或文章..." aria-label="搜尋分類、標籤或文章" />
     </div>
-    
+
+    <!-- 切換按鈕 -->
+    <div class="view-switcher" role="tablist">
+        <button class="switch-btn active" data-view="categories">分類</button>
+        <button class="switch-btn" data-view="tags">標籤</button>
+        <button class="switch-btn" data-view="all">全部</button>
+    </div>
+
     <!-- 分類區塊 -->
     <div id="categoriesView" class="taxonomy-view active">
         <h3 class="section-title">文章分類</h3>
@@ -49,20 +52,20 @@ title: 分類與標籤
             {% endif %}
         {% endfor %}
         
-        <section class="taxonomy-section {% if is_featured %}featured{% endif %} collapsed" data-name="{{ category[0] | downcase }}">
-            <div class="taxonomy-header" onclick="toggleSection(this.parentElement)">
+        <section class="taxonomy-section {% if is_featured %}featured{% endif %} collapsed" data-name="{{ category[0] | downcase }}" data-slug="{{ category[0] | slugify }}">
+            <div class="taxonomy-header" role="button" tabindex="0" onclick="toggleSection(this.parentElement)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSection(this.parentElement);}">
                 <div class="header-left">
-                    <span class="toggle-icon">▶</span>
+                    <span class="toggle-icon" aria-hidden="true"></span>
                     <h4>{{ category[0] }}</h4>
                     {% if is_featured %}
-                    <span class="featured-badge">⭐</span>
+                    <span class="featured-badge">精選</span>
                     {% endif %}
                 </div>
                 <span class="count-badge">{{ category[1].size }}</span>
             </div>
             <div class="taxonomy-content">
                 {% for post in category[1] %}
-                <a href="{{ post.url | relative_url }}" class="post-item" data-title="{{ post.title | downcase }}">
+                <a href="{{ post.url | relative_url }}" class="taxonomy-post" data-title="{{ post.title | downcase }}">
                     <span class="post-title">{{ post.title }}</span>
                     <span class="post-date">{{ post.date | date: "%Y-%m-%d" }}</span>
                 </a>
@@ -86,20 +89,20 @@ title: 分類與標籤
             {% endif %}
         {% endfor %}
         
-        <section class="taxonomy-section {% if is_featured %}featured{% endif %} collapsed" data-name="{{ tag[0] | downcase }}">
-            <div class="taxonomy-header" onclick="toggleSection(this.parentElement)">
+        <section class="taxonomy-section {% if is_featured %}featured{% endif %} collapsed" data-name="{{ tag[0] | downcase }}" data-slug="{{ tag[0] | slugify }}">
+            <div class="taxonomy-header" role="button" tabindex="0" onclick="toggleSection(this.parentElement)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSection(this.parentElement);}">
                 <div class="header-left">
-                    <span class="toggle-icon">▶</span>
+                    <span class="toggle-icon" aria-hidden="true"></span>
                     <h4>{{ tag[0] }}</h4>
                     {% if is_featured %}
-                    <span class="featured-badge">⭐</span>
+                    <span class="featured-badge">精選</span>
                     {% endif %}
                 </div>
                 <span class="count-badge">{{ tag[1].size }}</span>
             </div>
             <div class="taxonomy-content">
                 {% for post in tag[1] %}
-                <a href="{{ post.url | relative_url }}" class="post-item" data-title="{{ post.title | downcase }}">
+                <a href="{{ post.url | relative_url }}" class="taxonomy-post" data-title="{{ post.title | downcase }}">
                     <span class="post-title">{{ post.title }}</span>
                     <span class="post-date">{{ post.date | date: "%Y-%m-%d" }}</span>
                 </a>
@@ -120,20 +123,20 @@ title: 分類與標籤
             {% endif %}
         {% endfor %}
         
-        <section class="taxonomy-section {% if is_featured %}featured{% endif %} collapsed" data-name="{{ category[0] | downcase }}">
-            <div class="taxonomy-header" onclick="toggleSection(this.parentElement)">
+        <section class="taxonomy-section {% if is_featured %}featured{% endif %} collapsed" data-name="{{ category[0] | downcase }}" data-slug="{{ category[0] | slugify }}">
+            <div class="taxonomy-header" role="button" tabindex="0" onclick="toggleSection(this.parentElement)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSection(this.parentElement);}">
                 <div class="header-left">
-                    <span class="toggle-icon">▶</span>
-                    <h4>📁 {{ category[0] }}</h4>
+                    <span class="toggle-icon" aria-hidden="true"></span>
+                    <h4>{{ category[0] }}</h4>
                     {% if is_featured %}
-                    <span class="featured-badge">⭐</span>
+                    <span class="featured-badge">精選</span>
                     {% endif %}
                 </div>
                 <span class="count-badge">{{ category[1].size }}</span>
             </div>
             <div class="taxonomy-content">
                 {% for post in category[1] %}
-                <a href="{{ post.url | relative_url }}" class="post-item" data-title="{{ post.title | downcase }}">
+                <a href="{{ post.url | relative_url }}" class="taxonomy-post" data-title="{{ post.title | downcase }}">
                     <span class="post-title">{{ post.title }}</span>
                     <span class="post-date">{{ post.date | date: "%Y-%m-%d" }}</span>
                 </a>
@@ -142,7 +145,7 @@ title: 分類與標籤
         </section>
         {% endfor %}
         
-        <h3 class="section-title" style="margin-top: 3rem;">標籤</h3>
+        <h3 class="section-title section-title-spaced">標籤</h3>
         {% for tag in tags %}
         {% assign is_featured = false %}
         {% for featured in featured_tags %}
@@ -151,20 +154,20 @@ title: 分類與標籤
             {% endif %}
         {% endfor %}
         
-        <section class="taxonomy-section {% if is_featured %}featured{% endif %} collapsed" data-name="{{ tag[0] | downcase }}">
-            <div class="taxonomy-header" onclick="toggleSection(this.parentElement)">
+        <section class="taxonomy-section {% if is_featured %}featured{% endif %} collapsed" data-name="{{ tag[0] | downcase }}" data-slug="{{ tag[0] | slugify }}">
+            <div class="taxonomy-header" role="button" tabindex="0" onclick="toggleSection(this.parentElement)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSection(this.parentElement);}">
                 <div class="header-left">
-                    <span class="toggle-icon">▶</span>
-                    <h4>🏷️ {{ tag[0] }}</h4>
+                    <span class="toggle-icon" aria-hidden="true"></span>
+                    <h4>{{ tag[0] }}</h4>
                     {% if is_featured %}
-                    <span class="featured-badge">⭐</span>
+                    <span class="featured-badge">精選</span>
                     {% endif %}
                 </div>
                 <span class="count-badge">{{ tag[1].size }}</span>
             </div>
             <div class="taxonomy-content">
                 {% for post in tag[1] %}
-                <a href="{{ post.url | relative_url }}" class="post-item" data-title="{{ post.title | downcase }}">
+                <a href="{{ post.url | relative_url }}" class="taxonomy-post" data-title="{{ post.title | downcase }}">
                     <span class="post-title">{{ post.title }}</span>
                     <span class="post-date">{{ post.date | date: "%Y-%m-%d" }}</span>
                 </a>
@@ -216,7 +219,7 @@ function filterTaxonomy(searchTerm) {
     
     sections.forEach(section => {
         const sectionName = section.dataset.name;
-        const posts = section.querySelectorAll('.post-item');
+        const posts = section.querySelectorAll('.taxonomy-post');
         let sectionHasMatch = false;
         let visiblePosts = 0;
         
@@ -274,38 +277,33 @@ document.addEventListener('DOMContentLoaded', function() {
         section.classList.remove('collapsed');
     });
     
-    // 如果有 hash，自動展開並滾動到對應區塊
-    if (window.location.hash) {
-        const targetId = window.location.hash.substring(1);
-        const sections = document.querySelectorAll('.taxonomy-section');
-        
-        sections.forEach(section => {
-            const sectionName = section.dataset.name;
-            if (sectionName === targetId.toLowerCase()) {
-                section.classList.remove('collapsed');
-                setTimeout(() => {
-                    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }, 100);
-            }
-        });
-    }
+    openFromHash();
 });
 
-// 監聽 hash 變化
-window.addEventListener('hashchange', function() {
-    if (window.location.hash) {
-        const targetId = window.location.hash.substring(1);
-        const sections = document.querySelectorAll('.taxonomy-section');
-        
-        sections.forEach(section => {
-            const sectionName = section.dataset.name;
-            if (sectionName === targetId.toLowerCase()) {
-                section.classList.remove('collapsed');
-                setTimeout(() => {
-                    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }, 100);
-            }
-        });
+// 依網址 hash 展開並捲動到對應區塊（文章頁的連結使用 slugify 後的名稱）
+function openFromHash() {
+    if (!window.location.hash) return;
+    let targetId = window.location.hash.substring(1);
+    try { targetId = decodeURIComponent(targetId); } catch (e) {}
+    targetId = targetId.toLowerCase();
+
+    const findIn = view => Array.from(view.querySelectorAll('.taxonomy-section'))
+        .find(section => section.dataset.slug === targetId || section.dataset.name === targetId);
+
+    let target = findIn(document.querySelector('.taxonomy-view.active'));
+
+    // 目前視圖找不到時（例如連到標籤），若「全部」視圖有才切過去
+    if (!target) {
+        target = findIn(document.getElementById('allView'));
+        if (target) document.querySelector('.switch-btn[data-view="all"]').click();
     }
-});
+    if (!target) return;
+
+    target.classList.remove('collapsed');
+    setTimeout(() => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+}
+
+window.addEventListener('hashchange', openFromHash);
 </script>
